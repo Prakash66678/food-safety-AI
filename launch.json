@@ -1,0 +1,151 @@
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import {
+  ShieldCheck,
+  MessageCircle,
+  BookOpen,
+  CheckCircle,
+  Tag,
+  Lightbulb,
+  ArrowRight,
+  Apple,
+  Milk,
+  Fish,
+  Utensils,
+  ShoppingBag,
+  Package,
+  Heart,
+  Users,
+  Sparkles,
+} from "lucide-react";
+
+/* ------------------ SIMPLE UI COMPONENTS ------------------ */
+const Button = ({ children, variant = "primary", className = "" }) => {
+  const base = "px-6 py-3 rounded-lg font-medium flex items-center gap-2 transition";
+  const styles = {
+    primary: "bg-blue-600 text-white hover:bg-blue-700",
+    outline: "border border-blue-600 text-blue-600 hover:bg-blue-50",
+    secondary: "bg-white text-blue-600 hover:bg-blue-100",
+  };
+  return <button className={`${base} ${styles[variant]} ${className}`}>{children}</button>;
+};
+
+const Card = ({ children }) => (
+  <div className="rounded-xl border bg-white p-5 hover:shadow-lg transition">{children}</div>
+);
+
+/* ------------------ DATA ------------------ */
+const features = [
+  { icon: MessageCircle, title: "Ask SAFE BITE AI", desc: "Instant food safety answers", link: "/ask-ai" },
+  { icon: BookOpen, title: "Food Safety Guide", desc: "Storage & cooking tips", link: "/food-guide" },
+  { icon: CheckCircle, title: "Food Checker", desc: "Check food safety", link: "/food-checker" },
+  { icon: Tag, title: "Label Explained", desc: "Understand food labels", link: "/label" },
+  { icon: Lightbulb, title: "Safety Tips", desc: "Daily food safety tips", link: "/tips" },
+  { icon: Heart, title: "Health Risks", desc: "Avoid foodborne illness", link: "/risks" },
+];
+
+const categories = [
+  { icon: Apple, name: "Fruits & Vegetables" },
+  { icon: Milk, name: "Dairy Products" },
+  { icon: Fish, name: "Meat & Fish" },
+  { icon: Utensils, name: "Cooked Food" },
+  { icon: ShoppingBag, name: "Street Food" },
+  { icon: Package, name: "Packaged Food" },
+];
+
+/* ------------------ HOME PAGE ------------------ */
+const Home = () => {
+  return (
+    <div className="flex flex-col">
+
+      {/* HERO */}
+      <section className="bg-gradient-to-br from-blue-100 to-white py-20 text-center">
+        <div className="inline-flex items-center gap-2 bg-blue-100 px-4 py-2 rounded-full mb-6 text-blue-700">
+          <Sparkles size={16} /> AI-Powered Food Safety Assistant
+        </div>
+
+        <h1 className="text-5xl font-extrabold mb-6">
+          Food Safety Made <span className="text-blue-600">Simple</span>
+        </h1>
+
+        <p className="text-gray-600 max-w-xl mx-auto mb-8">
+          SAFE BITE AI explains food safety in simple language anyone can understand.
+        </p>
+
+        <div className="flex justify-center gap-4">
+          <Link to="/ask-ai">
+            <Button>
+              <MessageCircle size={18} /> Ask SAFE BITE AI <ArrowRight size={16} />
+            </Button>
+          </Link>
+
+          <Link to="/food-checker">
+            <Button variant="outline">
+              <CheckCircle size={18} /> Check Your Food
+            </Button>
+          </Link>
+        </div>
+      </section>
+
+      {/* FEATURES */}
+      <section className="py-16">
+        <h2 className="text-3xl font-bold text-center mb-10">Everything You Need to Eat Safe</h2>
+
+        <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto px-4">
+          {features.map((f, i) => {
+            const Icon = f.icon;
+            return (
+              <Link key={i} to={f.link}>
+                <Card>
+                  <Icon className="text-blue-600 mb-3" />
+                  <h3 className="font-semibold text-lg">{f.title}</h3>
+                  <p className="text-gray-500 text-sm">{f.desc}</p>
+                </Card>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* CATEGORIES */}
+      <section className="bg-gray-50 py-16">
+        <h2 className="text-3xl font-bold text-center mb-10">Food Categories</h2>
+
+        <div className="grid grid-cols-2 md:grid-cols-6 gap-6 max-w-6xl mx-auto px-4">
+          {categories.map((c, i) => {
+            const Icon = c.icon;
+            return (
+              <div key={i} className="bg-white p-6 rounded-xl text-center shadow-sm">
+                <Icon className="mx-auto text-blue-600 mb-2" />
+                <p className="text-sm font-medium">{c.name}</p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="bg-blue-600 text-white py-16 text-center">
+        <ShieldCheck size={80} className="mx-auto mb-4" />
+        <h2 className="text-3xl font-bold mb-4">Ready to Eat Safe?</h2>
+        <p className="mb-6">Start chatting with SAFE BITE AI now</p>
+        <Link to="/ask-ai">
+          <Button variant="secondary">
+            <MessageCircle size={18} /> Start Chat
+          </Button>
+        </Link>
+      </section>
+    </div>
+  );
+};
+
+/* ------------------ APP ------------------ */
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="*" element={<Home />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
