@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Foodie — Web App</title>
+  <style>
+    :root {
+      --bg: #f9fafb;
+      --card: #ffffff;
+      --accent: #ff7a59;
+      --text: #1e293b;
+      --muted: #64748b;
+      --success: #16a34a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+    .screen { display: none; height: 100%; }
+    .active { display: block; }
+    header {
+      background: var(--accent);
+      color: white;
+      padding: 1rem 1.5rem;
+      font-size: 1.3rem;
+      font-weight: bold;
+    }
+    main { flex: 1; padding: 1.5rem; overflow-y: auto; }
+    button { cursor: pointer; }
+
+    /* Splash */
+    #splash {
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      text-align: center;
+      background: linear-gradient(135deg, #ff7a59, #ffb347);
+      color: white;
+      animation: fadeIn 2s ease-in-out;
+    }
+    #splash h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    #splash p { font-size: 1.1rem; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* Login */
+    #login main { display: flex; justify-content: center; align-items: center; }
+    .login-box {
+      background: var(--card); padding: 2rem;
+      border-radius: 0.8rem; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      width: 100%; max-width: 350px; text-align: center;
+    }
+    .login-box input {
+      width: 100%; padding: 0.7rem; margin-bottom: 1rem;
+      border: 1px solid #cbd5e1; border-radius: 0.6rem;
+    }
+    .login-box button {
+      width: 100%; padding: 0.9rem;
+      border: none; border-radius: 0.6rem;
+      background: var(--accent); color: white;
+      font-size: 1rem; font-weight: bold;
+    }
+
+    /* Home */
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--card); border-radius: 0.8rem;
+      text-align: center; cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.2s;
+    }
+    .card:hover { transform: scale(1.05); }
+    .card img {
+      width: 100%; height: 100px; object-fit: cover;
+    }
+    .card h3 { margin: 0.5rem 0 0.3rem; }
+    .card p { color: var(--accent); font-weight: bold; margin-bottom: 0.5rem; }
+
+    /* Menu items */
+    .menu-item {
+      background: var(--card); padding: 1rem;
+      border-radius: 0.8rem; margin-bottom: 1rem;
+      display: flex; justify-content: space-between; align-items: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .menu-item button {
+      padding: 0.3rem 0.7rem;
+      border: none; border-radius: 0.5rem;
+      background: var(--accent); color: white;
+      font-size: 0.9rem;
+    }
+
+    /* Cart */
+    .cart-item {
+      background: var(--card); padding: 1rem;
+      border-radius: 0.8rem; display: flex;
+      justify-content: space-between; align-items: center;
+      margin-bottom: 1rem; box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+    .checkout-btn {
+      width: 100%; padding: 0.9rem;
+      border: none; border-radius: 0.6rem;
+      background: var(--accent); color: white;
+      font-size: 1rem; font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Splash -->
+  <div id="splash" class="screen active">
+    <h1>🍔 Foodie</h1>
+    <p>Delicious food delivered fast</p>
+  </div>
+
+  <!-- Login -->
+  <div id="login" class="screen">
+    <header>Login / Signup</header>
+    <main>
+      <div class="login-box">
+        <h2>Welcome</h2>
+        <input type="email" placeholder="Email" />
+        <input type="password" placeholder="Password" />
+        <button onclick="showScreen('home')">Login</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Home with images -->
+  <div id="home" class="screen">
+    <header>Home</header>
+    <main>
+      <div class="categories">
+        <div class="card" onclick="showScreen('restaurant')">
+          <img src="https://source.unsplash.com/400x300/?pizza" alt="Pizza">
+          <h3>Pizza</h3><p>From ₹299</p>
+        </div>
+        <div class="card" onclick="showScreen('restaurant')">
+          <img src="https://source.unsplash.com/400x300/?burger" alt="Burger">
+          <h3>Burger</h3><p>From ₹199</p>
+        </div>
+        <div class="card" onclick="showScreen('restaurant')">
+          <img src="https://source.unsplash.com/400x300/?drinks" alt="Drinks">
+          <h3>Drinks</h3><p>From ₹99</p>
+        </div>
+        <div class="card" onclick="showScreen('restaurant')">
+          <img src="https://source.unsplash.com/400x300/?biryani" alt="Biryani">
+          <h3>Biryani</h3><p>From ₹249</p>
+        </div>
+        <div class="card" onclick="showScreen('restaurant')">
+          <img src="https://source.unsplash.com/400x300/?sandwich" alt="Sandwich">
+          <h3>Sandwich</h3><p>From ₹129</p>
+        </div>
+        <div class="card" onclick="showScreen('restaurant')">
+          <img src="https://source.unsplash.com/400x300/?icecream" alt="Ice Cream">
+          <h3>Ice Cream</h3><p>From ₹99</p>
+        </div>
+        <div class="card" onclick="showScreen('restaurant')">
+          <img src="https://source.unsplash.com/400x300/?pasta" alt="Pasta">
+          <h3>Pasta</h3><p>From ₹189</p>
+        </div>
+        <div class="card" onclick="showScreen('restaurant')">
+          <img src="https://source.unsplash.com/400x300/?salad" alt="Salad">
+          <h3>Salad</h3><p>From ₹149</p>
+        </div>
+        <div class="card" onclick="showScreen('restaurant')">
+          <img src="https://source.unsplash.com/400x300/?dosa" alt="South Indian">
+          <h3>South Indian</h3><p>From ₹79</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Restaurant (sample menu for all categories) -->
+  <div id="restaurant" class="screen">
+    <header>Restaurant Menu</header>
+    <main>
+      <div class="menu-item"><span>Margherita Pizza - ₹299</span><button onclick="addToCart('Margherita Pizza',299)">Add</button></div>
+      <div class="menu-item"><span>Cheese Burger - ₹199</span><button onclick="addToCart('Cheese Burger',199)">Add</button></div>
+      <div class="menu-item"><span>Cold Coffee - ₹149</span><button onclick="addToCart('Cold Coffee',149)">Add</button></div>
+      <div class="menu-item"><span>Chicken Biryani - ₹349</span><button onclick="addToCart('Chicken Biryani',349)">Add</button></div>
+      <div class="menu-item"><span>Veg Sandwich - ₹129</span><button onclick="addToCart('Veg Sandwich',129)">Add</button></div>
+      <div class="menu-item"><span>Vanilla Ice Cream - ₹99</span><button onclick="addToCart('Vanilla Ice Cream',99)">Add</button></div>
+      <div class="menu-item"><span>White Sauce Pasta - ₹229</span><button onclick="addToCart('White Sauce Pasta',229)">Add</button></div>
+      <div class="menu-item"><span>Caesar Salad - ₹149</span><button onclick="addToCart('Caesar Salad',149)">Add</button></div>
+      <div class="menu-item"><span>Masala Dosa - ₹79</span><button onclick="addToCart('Masala Dosa',79)">Add</button></div>
+    </main>
+    <button class="checkout-btn" onclick="showScreen('cart')">Go to Cart</button>
+  </div>
+
+  <!-- Cart -->
+  <div id="cart" class="screen">
+    <header>Cart</header>
+    <main id="cart-items"></main>
+    <div style="padding:1rem;font-weight:bold" id="cart-total">Total: ₹0</div>
+    <button class="checkout-btn" onclick="showScreen('checkout')">Proceed to Checkout</button>
+  </div>
+
+  <!-- Checkout (short version) -->
+  <div id="checkout" class="screen">
+    <header>Checkout</header>
+    <main>
+      <input type="text" placeholder="Full Name" />
+      <input type="tel" placeholder="Phone Number" />
+      <textarea placeholder="Address"></textarea>
+      <button class="checkout-btn" onclick="showScreen('home')">Place Order</button>
+    </main>
+  </div>
+
+  <script>
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if (id === "cart") renderCart();
+    }
+
+    let cart = {};
+
+    function addToCart(name, price) {
+      if (!cart[name]) { cart[name] = { qty: 1, price: price }; }
+      else { cart[name].qty++; }
+      alert(name + " added to cart");
+    }
+
+    function renderCart() {
+      let container = document.getElementById("cart-items");
+      container.innerHTML = "";
+      let total = 0;
+      for (let item in cart) {
+        let div = document.createElement("div");
+        div.className = "cart-item";
+        let cost = cart[item].qty * cart[item].price;
+        total += cost;
+        div.innerHTML = <span>${item} x${cart[item].qty}</span><span>₹${cost}</span>;
+        container.appendChild(div);
+      }
+      document.getElementById("cart-total").innerText = "Total: ₹" + total;
+    }
+
+    setTimeout(() => { showScreen('login'); }, 2000);
+  </script>
+</body>
+</html>
